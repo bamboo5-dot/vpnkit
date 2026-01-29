@@ -10,5 +10,5 @@ RUN opam install vpnkit -y
 FROM scratch AS binary
 COPY --from=build /home/opam/.opam/4.14/bin/vpnkit /vpnkit
 
-FROM alpine:latest
+FROM alpine:3.23.3
 COPY --from=binary /vpnkit /vpnkit
